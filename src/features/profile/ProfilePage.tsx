@@ -114,13 +114,14 @@ function ProjectCard({ project, isOwner, onEdit, onDelete }: ProjectCardProps) {
         )}
 
         <div className="relative h-32 bg-zinc-800/50 overflow-hidden px-5">
-          {hasCover && (
+          {hasCover ? (
             <>
               <img src={coverImage ?? ''} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 motion-reduce:group-hover:scale-100 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 to-transparent" />
             </>
+          ) : (
+            <WaveformBars seed={title || publicId} count={26} minHeight={20} className="relative" />
           )}
-          <WaveformBars seed={title || publicId} count={26} minHeight={20} className="relative" />
           <span className={`absolute left-3 top-3 px-2.5 py-1 rounded-full bg-zinc-950/80 text-[11px] font-bold uppercase tracking-wide ${isYoutube ? 'text-red-300' : 'text-blue-300'}`}>
             {isYoutube ? t('uploads.youtube') : t('uploads.cloudAudio')}
           </span>
