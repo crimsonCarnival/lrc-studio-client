@@ -53,10 +53,23 @@ export function ReadingInput({ defaultValue, onCommit, onCancel, className, styl
     el.focus();
     const toKana = readingFormat === 'katakana' ? 'toKatakana' : 'toHiragana';
     let cancelled = false;
+    // bind() resolves asynchronously (dynamic import on first use), but
+    // StrictMode's dev-only mount -> cleanup -> mount cycle runs the cleanup
+    // below synchronously, before that promise can settle. wanakana's
+    // unbind() throws if called on an element bind() never actually ran on
+    // (it JSON.stringifies the DOM node into its error message, which
+    // throws its own "circular structure" error instead, past any try/catch
+    // here) -- so only unbind an element this effect instance actually bound.
+    let bound = false;
     loadWanakana().then(() => {
-      if (!cancelled) window.wanakana?.bind(el, { IMEMode: toKana });
+      if (cancelled) return;
+      window.wanakana?.bind(el, { IMEMode: toKana });
+      bound = true;
     });
-    return () => { cancelled = true; window.wanakana?.unbind(el); };
+    return () => {
+      cancelled = true;
+      if (bound) window.wanakana?.unbind(el);
+    };
   }, [readingFormat]);
 
   const commit = (val: string, direction = 0) => {
