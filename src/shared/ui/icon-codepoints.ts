@@ -36,6 +36,7 @@ export const ICON_CODEPOINTS: Record<string, string> = {
   dns: '\u{e875}',
   done_all: '\u{e877}',
   drag_indicator: '\u{e945}',
+  energy: '\u{e9a6}',
   error: '\u{e000}',
   explore: '\u{e87a}',
   explore_off: '\u{e9a8}',
