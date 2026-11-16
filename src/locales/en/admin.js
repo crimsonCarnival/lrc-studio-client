@@ -657,6 +657,7 @@ export default {
       'levels.manage': { label: 'Manage levels', description: 'Create, update, and delete melomaniac level tiers.' },
       'xp.adjust': { label: 'Adjust XP', description: 'Manually grant or revoke user XP.' },
       'users.shadowban': { label: 'Shadow-ban users', description: 'Apply or remove shadow bans.' },
+      'catalog.review_own': { label: 'Review own catalog submissions', description: 'Approve or reject catalog entries you submitted yourself.' },
     },
   }
 };

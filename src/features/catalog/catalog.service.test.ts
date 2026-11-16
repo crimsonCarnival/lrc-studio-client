@@ -109,6 +109,12 @@ describe('catalogErrorCode', () => {
 });
 
 describe('catalog permissions mirror', () => {
+  it('knows catalog.review_own, honouring the wildcard', () => {
+    expect(userHasPermission(['catalog.review'], 'catalog.review_own')).toBe(false);
+    expect(userHasPermission(['catalog.review_own'], 'catalog.review_own')).toBe(true);
+    expect(userHasPermission(['*'], 'catalog.review_own')).toBe(true);
+  });
+
   it('knows catalog.review and catalog.manage', () => {
     expect(userHasPermission(['catalog.review'], 'catalog.review')).toBe(true);
     expect(userHasPermission(['catalog.review'], 'catalog.manage')).toBe(false);

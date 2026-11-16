@@ -657,6 +657,7 @@ export default {
       'levels.manage': { label: 'Gestionar niveles', description: 'Crear, actualizar y eliminar niveles de melómano.' },
       'xp.adjust': { label: 'Ajustar XP', description: 'Otorgar o revocar manualmente XP a un usuario.' },
       'users.shadowban': { label: 'Aplicar shadow-ban', description: 'Aplicar o eliminar shadow-bans.' },
+      'catalog.review_own': { label: 'Revisar sus propias sugerencias del catálogo', description: 'Aprobar o rechazar entradas del catálogo que enviaste tú mismo.' },
     },
   }
 };

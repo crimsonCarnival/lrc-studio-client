@@ -22,6 +22,7 @@ export const PERMISSIONS = [
   'users.shadowban',
   'catalog.review',
   'catalog.manage',
+  'catalog.review_own',
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
